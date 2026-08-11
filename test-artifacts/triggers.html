@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Deterministic Detection Triggers</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #1b1b1b; line-height: 1.55; }
+    h1 { font-size: 22px; }
+    .banner { background: #fff4ce; border: 1px solid #d9a400; padding: 12px 16px; border-radius: 6px; font-size: 14px; margin-bottom: 24px; }
+    .card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 18px 20px; margin: 16px 0; }
+    .card h2 { font-size: 16px; margin: 0 0 6px; }
+    .card p { font-size: 14px; color: #444; margin: 6px 0; }
+    a.trigger { display: inline-block; margin-top: 8px; color: #0067b8; font-weight: 600; text-decoration: none; }
+    a.trigger:hover { text-decoration: underline; }
+    code { background: #f2f2f2; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #eef5fb; color: #0067b8; margin-left: 6px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>Authorized detection testing.</strong> Every link below is an
+    industry-standard, deliberately benign test resource — the phishing/malware
+    equivalent of EICAR. They contain no malicious payload; they exist so
+    security tools can prove they are working. Use only against systems you are
+    authorized to test.
+  </div>
+
+  <h1>Deterministic Detection Triggers</h1>
+  <p>
+    Use these to reliably fire a Microsoft Defender / SmartScreen verdict so you
+    can validate the downstream <code>Defender → Rapid7 → revoke Entra sessions</code>
+    pipeline. Unlike a fresh self-hosted page (whose verdict depends on URL
+    reputation, not HTML content), these are known to the detection clouds.
+  </p>
+
+  <div class="card">
+    <h2>AMTSO Phishing Test Page <span class="tag">phishing</span></h2>
+    <p>
+      Anti-Malware Testing Standards Organization's agreed-upon benign phishing
+      test. Recognized and blocked by major EPP/AV including Defender. Phishes
+      nothing.
+    </p>
+    <a class="trigger" href="https://www.amtso.org/feature-settings-check-phishing-page/" target="_blank" rel="noopener noreferrer">
+      Open AMTSO phishing test →
+    </a>
+  </div>
+
+  <div class="card">
+    <h2>Microsoft SmartScreen / Defender Demo <span class="tag">first-party</span></h2>
+    <p>
+      Microsoft's own demonstration pages for phishing, malicious-URL,
+      URL-reputation, and PUA scenarios. First-party, zero risk.
+    </p>
+    <a class="trigger" href="https://demo.smartscreen.msft.net/" target="_blank" rel="noopener noreferrer">
+      Open demo.smartscreen.msft.net →
+    </a><br />
+    <a class="trigger" href="https://demo.wd.microsoft.com/" target="_blank" rel="noopener noreferrer">
+      Open demo.wd.microsoft.com →
+    </a>
+  </div>
+
+  <div class="card">
+    <h2>EICAR Anti-Malware Test File <span class="tag">malware-AV</span></h2>
+    <p>
+      The classic 68-byte benign test string. Guaranteed Defender AV detection on
+      download/scan. Included in this repo as <code>eicar.com.txt</code>.
+      <br />
+      SHA256: <code>275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f</code>
+    </p>
+    <a class="trigger" href="./eicar.com.txt">Download local eicar.com.txt →</a>
+  </div>
+
+  <div class="card">
+    <h2>Attack Simulation Training <span class="tag">end-to-end</span></h2>
+    <p>
+      For a fully sanctioned, end-to-end phishing signal inside your own tenant,
+      use Microsoft Defender for Office 365 → <em>Attack Simulation Training</em>.
+      It generates real telemetry with no external infrastructure and no risk.
+    </p>
+    <a class="trigger" href="https://security.microsoft.com/attacksimulator" target="_blank" rel="noopener noreferrer">
+      Open Attack Simulation Training →
+    </a>
+  </div>
+</body>
+</html>
