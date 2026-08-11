@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Contoso — Sign in</title>
+  <style>
+    :root {
+      --bg: #f2f2f2;
+      --card: #ffffff;
+      --fg: #1b1b1b;
+      --muted: #666;
+      --accent: #0067b8;
+      --accent-hover: #005da6;
+      --border: #d1d1d1;
+      --warn-bg: #fff4ce;
+      --warn-border: #d9a400;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Visible, unmissable authorization banner */
+    .test-banner {
+      width: 100%;
+      background: var(--warn-bg);
+      border-bottom: 2px solid var(--warn-border);
+      color: #5a4600;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 20;
+    }
+    /* Diagonal watermark so screenshots are self-identifying */
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background-image: repeating-linear-gradient(
+        -30deg,
+        transparent 0, transparent 140px,
+        rgba(217,164,0,0.10) 140px, rgba(217,164,0,0.10) 320px
+      );
+    }
+    .watermark::after {
+      content: "AUTHORIZED SECURITY TEST — NOT A REAL LOGIN";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 34px;
+      font-weight: 800;
+      color: rgba(217,164,0,0.22);
+      white-space: nowrap;
+      letter-spacing: 2px;
+    }
+    .card {
+      background: var(--card);
+      width: 440px;
+      max-width: calc(100vw - 32px);
+      padding: 44px 44px 36px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      position: relative;
+      z-index: 15;
+      margin-top: 48px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .brand .logo {
+      display: inline-grid;
+      grid-template-columns: 10px 10px;
+      grid-template-rows: 10px 10px;
+      gap: 2px;
+      margin-right: 4px;
+    }
+    .brand .logo i { display: block; width: 10px; height: 10px; }
+    .brand .logo i:nth-child(1) { background: #f25022; }
+    .brand .logo i:nth-child(2) { background: #7fba00; }
+    .brand .logo i:nth-child(3) { background: #00a4ef; }
+    .brand .logo i:nth-child(4) { background: #ffb900; }
+    h1 { font-size: 24px; font-weight: 600; margin: 0 0 20px; }
+    .step { display: none; }
+    .step.active { display: block; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    input[type=email], input[type=password] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 15px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      outline: none;
+      margin-bottom: 8px;
+      background: transparent;
+    }
+    input:focus { border-bottom: 2px solid var(--accent); }
+    .links { margin: 14px 0 22px; font-size: 13px; }
+    .links a { color: var(--accent); text-decoration: none; }
+    .row { display: flex; justify-content: flex-end; gap: 10px; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 28px;
+      font-size: 15px;
+      cursor: pointer;
+      min-width: 108px;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: #e6e6e6; color: #1b1b1b; }
+    .identity { font-size: 15px; margin-bottom: 18px; }
+    .notice {
+      margin-top: 24px;
+      padding: 12px 14px;
+      background: #eef5fb;
+      border-left: 3px solid var(--accent);
+      font-size: 12.5px;
+      color: #234;
+      display: none;
+    }
+    .notice.show { display: block; }
+    .footer {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+      z-index: 15;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-banner">
+    ⚠ AUTHORIZED SECURITY AWARENESS TEST — This is a simulated sign-in page. It is not real, belongs to no real company, and captures nothing you type.
+  </div>
+  <div class="watermark" aria-hidden="true"></div>
+
+  <main class="card" role="main">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Contoso <span style="color:#bbb">(fictional demo tenant)</span>
+    </div>
+
+    <!-- Step 1: username -->
+    <form class="step active" id="step-email" autocomplete="off">
+      <h1>Sign in</h1>
+      <label for="email">Email, phone, or Skype</label>
+      <input type="email" id="email" name="email" placeholder="someone@contoso.example" />
+      <div class="links">
+        No account? <a href="#" onclick="return false">Create one!</a>
+      </div>
+      <div class="row">
+        <button type="submit">Next</button>
+      </div>
+    </form>
+
+    <!-- Step 2: password -->
+    <form class="step" id="step-pass" autocomplete="off">
+      <div class="identity" id="identity">someone@contoso.example</div>
+      <h1>Enter password</h1>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" />
+      <div class="links">
+        <a href="#" onclick="return false">Forgot password?</a>
+      </div>
+      <div class="row">
+        <button type="button" class="secondary" onclick="goBack()">Back</button>
+        <button type="submit">Sign in</button>
+      </div>
+    </form>
+
+    <div class="notice" id="notice">
+      <strong>Test complete.</strong> Nothing was submitted, stored, or transmitted.
+      In a live awareness campaign this is the moment a user would be redirected to
+      training. If you reached this page unexpectedly, report it to your security team.
+    </div>
+  </main>
+
+  <div class="footer">
+    Simulated environment for detection/response testing. Brand shown is the fictional
+    "Contoso" used in Microsoft documentation — no real organization is represented.
+  </div>
+
+  <script>
+    // SAFETY: this handler exists only to mimic the two-step look of a real sign-in.
+    // It performs NO network request, sets NO cookie, writes NO storage, and keeps
+    // NO value. Everything stays in local page variables that vanish on reload.
+    function goStep(id) {
+      document.querySelectorAll('.step').forEach(function (s) { s.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+    }
+    function goBack() { goStep('step-email'); }
+
+    document.getElementById('step-email').addEventListener('submit', function (e) {
+      e.preventDefault();               // never navigates
+      var val = document.getElementById('email').value || 'someone@contoso.example';
+      document.getElementById('identity').textContent = val;
+      goStep('step-pass');
+    });
+
+    document.getElementById('step-pass').addEventListener('submit', function (e) {
+      e.preventDefault();               // never navigates, never posts
+      // Intentionally do nothing with the password field. Clear it immediately.
+      document.getElementById('password').value = '';
+      document.getElementById('step-pass').classList.remove('active');
+      document.getElementById('notice').classList.add('show');
+    });
+  </script>
+</body>
+</html>
